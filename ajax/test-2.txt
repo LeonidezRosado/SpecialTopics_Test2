@@ -1,0 +1,50 @@
+Test #2: Random Image + Random Quote Poster
+
+This worksheet  guides you through the required steps to complete the test.  Fill in each section as you work.
+1. Default Content
+Write your chosen default image URL:
+../Image/preacher.jpg
+Write your chosen default quote:
+It is a man's own mind, not his enemy or foe, that lures him to evil wayss. - Gautama Buddha
+
+2. HTML Structure
+Describe the elements you will include (poster area, button, status message):
+- A div element that will contain the image and quote that is overlaid on the image
+- Image element that will hold the fetched image
+- div element that will hold the quote that is overlaid over image
+- button element that will fetch image on click from user
+- div element, that will be used to display a status message for when image is fetched
+
+3. CSS Overlay Strategy
+Explain how you will place the quote on top of the image:
+the quote is placed on top of the image using CSS attribute
+by selecting the element id that holds the quote and specifying in the CSS that the position is "absolute", this 
+makes so the quote doesn't move position and sits on top of the image.
+By also having the attribute "position:relative" in the poster element with id = poster also makes it so the quote stays
+on top of the image. 
+
+4. Fetch Logic Plan
+What API endpoints will you call?
+Image API: https://picsum.photos/800/400
+Quote API: https://dummyjson.com/quotes/random
+Describe the steps your fetch logic will follow:
+We create a const to hold the fetch images and quotes
+we use (.then) for when we get the response, we then check if the response we got was ok, if not, we throw an error
+but if the response was ok, we parse the data and convert to a JSON object. After we get both image and quote, and check if they are okay 
+we then update the DOM, by using promise, which had stored the results of our Asynchronous operation
+5. Error Handling Plan
+Explain how your page will behave if:
+- Image fetch fails: When the image fetch fails, then it throws an error and then using catch, we set the posterimage to a default image
+- Quote fetch fails: if fetching quote fails, throw an error and then set default quote
+- Both fail: if both failed then set default image and default quote
+6. Final Verification
+Checklist:
+- Default content shows on page load
+- Button fetches new image + quote
+- Status message updates
+- Poster updates or falls back to defaults
+- No blank UI states
+
+
+SHOW SOMETHIGN ON THE UI SO THAT IT SHOWS TAHT THE UI, WHEN USING FETCH DOESN'T FREEZE THE 
+UI.
